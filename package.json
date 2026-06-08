@@ -6,6 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "export:videos": "node scripts/export_feature_videos.js",
+    "export:vid1-composite": "node scripts/build_export_vid1_composite_video.js",
+    "export:vid1-overlays": "node scripts/build_export_vid1_overlay_frames.js",
+    "export:vid1-static": "node scripts/build_export_vid1_static_manifest.js",
     "start": "next start",
     "lint": "eslint"
   },
@@ -19,11 +22,19 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "canvas": "^3.2.3",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "playwright-core": "^1.59.1",
     "pngjs": "^7.0.0",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "canvas",
+      "sharp"
+    ]
   }
 }

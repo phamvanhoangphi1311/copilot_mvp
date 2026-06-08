@@ -45,3 +45,24 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /exports*
+/main
+/export_vid1
+/export_vid1_full/
+/export_vid2_p1/
+/export_vid2_p2/
+/export_vid1_flow_files/
+/export_vid1_full_flow_files/
+/export_vid2_p2_flow_patch/
+consistency_vid1_vid2p1_vid2p2_original_tsconcat.mp4
+
+# large public assets (video frames, proxy videos)
+/public/export_vid1/
+/public/export_vid1_final/
+/public/export_vid1_final_points/
+
+# python venv
+/.venv_export/
+
+# generated videos
+*.mp4
+*.webm
