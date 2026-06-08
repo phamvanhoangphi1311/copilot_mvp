@@ -56,25 +56,50 @@ interface AICopilotLayoutProps {
   initialPoints: BoundaryRecord[];
 }
 
-// ─── Cyberpunk Medical Design System ──────────────────────────────────────────
+// ─── Medical Design System ─────────────────────────────────────────────────────
 
-const C = {
-  bg: "#020817",          // Deep space black
-  bg2: "#040d1a",         // Slightly lighter panel bg
-  bg3: "#071428",         // Card bg
-  gridLine: "#0f2744",    // Grid lines
-  cyan: "#00e5ff",        // Primary neon cyan
-  cyanDim: "#0091a8",     // Dimmer cyan
-  magenta: "#ff2d78",     // Neon pink / danger
-  lime: "#a3ff12",        // Neon lime / target
-  amber: "#ffb700",       // Neon amber / avoid
-  purple: "#b44fff",      // Neon purple / accent
-  text: "#e2e8f0",        // Primary text
-  textDim: "#64748b",     // Dimmed text
-  textDarker: "#334155",  // Darker text
-  border: "#1e3a5f",      // Border color
-  borderBright: "#2563eb", // Bright border
-  danger: "#ff1744",       // Neon red danger
+const M = {
+  // Background
+  bg: "#ffffff",
+  bgSecondary: "#f8fafc",
+  bgTertiary: "#f1f5f9",
+  
+  // Text
+  text: "#111827",
+  textSecondary: "#374151",
+  textMuted: "#6b7280",
+  textDisabled: "#9ca3af",
+  
+  // Primary - Medical Blue
+  primary: "#2563eb",
+  primaryLight: "#dbeafe",
+  primaryDark: "#1d4ed8",
+  
+  // Semantic Colors
+  success: "#059669",
+  successLight: "#d1fae5",
+  successText: "#065f46",
+  
+  warning: "#d97706",
+  warningLight: "#fef3c7",
+  warningText: "#92400e",
+  
+  danger: "#dc2626",
+  dangerLight: "#fee2e2",
+  dangerText: "#991b1b",
+  
+  info: "#0891b2",
+  infoLight: "#cffafe",
+  infoText: "#0e7490",
+  
+  // Borders
+  border: "#e5e7eb",
+  borderLight: "#f3f4f6",
+  
+  // Zone Colors - Clinical
+  safe: "#22c55e",
+  caution: "#eab308",
+  dangerZone: "#ef4444",
 };
 
 const DEFAULT_PHASE_CONFIG: PhaseConfig = {
@@ -84,62 +109,66 @@ const DEFAULT_PHASE_CONFIG: PhaseConfig = {
   showToolZones: false,
   riskSensitivity: "standard",
   overlayColors: [
-    { id: "z1", name: "Target", color: C.lime },
-    { id: "z2", name: "Avoid", color: C.amber },
-    { id: "z3", name: "Danger", color: C.magenta },
+    { id: "z1", name: "Target", color: M.safe },
+    { id: "z2", name: "Avoid", color: M.caution },
+    { id: "z3", name: "Danger", color: M.dangerZone },
   ],
   targetIconStyle: "reticle",
   targetAssistOptions: ["target-lock", "confidence-halo", "label-anchor"],
 };
 
-// ─── Presets ──────────────────────────────────────────────────────────────────
+// ─── Presets - Medical Naming ──────────────────────────────────────────────────
 
-const PRESETS: Record<string, { label: string; config: PhaseConfig }> = {
-  surgical: {
-    label: "Surgical",
+const PRESETS: Record<string, { label: string; description: string; config: PhaseConfig }> = {
+  standard: {
+    label: "Standard Procedure",
+    description: "Default settings for routine surgery",
     config: {
       ...DEFAULT_PHASE_CONFIG,
       overlayColors: [
-        { id: "z1", name: "Target", color: C.lime },
-        { id: "z2", name: "Avoid", color: C.amber },
-        { id: "z3", name: "Danger", color: C.magenta },
+        { id: "z1", name: "Target", color: M.safe },
+        { id: "z2", name: "Avoid", color: M.caution },
+        { id: "z3", name: "Danger", color: M.dangerZone },
       ],
     },
   },
-  highContrast: {
-    label: "High Contrast",
+  highVisibility: {
+    label: "High Visibility",
+    description: "Enhanced contrast for difficult viewing conditions",
     config: {
       ...DEFAULT_PHASE_CONFIG,
       overlayColors: [
-        { id: "z1", name: "Target", color: "#00bfff" },
-        { id: "z2", name: "Avoid", color: "#ffea00" },
-        { id: "z3", name: "Danger", color: "#ff1744" },
+        { id: "z1", name: "Target", color: "#16a34a" },
+        { id: "z2", name: "Avoid", color: "#ca8a04" },
+        { id: "z3", name: "Danger", color: "#dc2626" },
       ],
       targetIconStyle: "crosshair",
     },
   },
-  nightOps: {
-    label: "Night Ops",
+  lowLight: {
+    label: "Low Light",
+    description: "Optimized for dimmed operating room conditions",
     config: {
       ...DEFAULT_PHASE_CONFIG,
       overlayColors: [
-        { id: "z1", name: "Target", color: "#39ff14" },
-        { id: "z2", name: "Avoid", color: "#ff6600" },
-        { id: "z3", name: "Danger", color: "#ff0044" },
+        { id: "z1", name: "Target", color: "#4ade80" },
+        { id: "z2", name: "Avoid", color: "#fbbf24" },
+        { id: "z3", name: "Danger", color: "#f87171" },
       ],
       targetIconStyle: "pulse",
     },
   },
-  teaching: {
-    label: "Teaching",
+  training: {
+    label: "Training Mode",
+    description: "Full annotations for educational purposes",
     config: {
       ...DEFAULT_PHASE_CONFIG,
       guidanceMode: "text",
       showFullLabels: true,
       overlayColors: [
-        { id: "z1", name: "Target", color: "#00e5ff" },
-        { id: "z2", name: "Avoid", color: "#ffb700" },
-        { id: "z3", name: "Danger", color: "#ff4081" },
+        { id: "z1", name: "Target", color: "#3b82f6" },
+        { id: "z2", name: "Avoid", color: "#f59e0b" },
+        { id: "z3", name: "Danger", color: "#ef4444" },
       ],
       targetAssistOptions: ["target-lock", "confidence-halo", "label-anchor", "approach-vector", "distance-cue"],
       targetIconStyle: "pulse",
@@ -149,44 +178,74 @@ const PRESETS: Record<string, { label: string; config: PhaseConfig }> = {
 
 const PRESET_KEYS = Object.keys(PRESETS);
 
-const GUIDANCE_OPTIONS: Array<{ id: GuidanceMode; label: string; copy: string }> = [
-  { id: "voice", label: "Voice", copy: "Audio alerts only — no on-screen text." },
-  { id: "both", label: "Voice + Text", copy: "Short voice prompts + compact transcript." },
-  { id: "text", label: "Text only", copy: "Silent guidance for review or demos." },
+const GUIDANCE_OPTIONS: Array<{ id: GuidanceMode; label: string; description: string; icon: React.ReactNode }> = [
+  { 
+    id: "voice", 
+    label: "Voice Only", 
+    description: "Audio alerts only — no on-screen text.",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+      </svg>
+    )
+  },
+  { 
+    id: "both", 
+    label: "Voice + Text", 
+    description: "Short voice prompts + compact transcript.",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" y1="19" x2="12" y2="23"/>
+        <line x1="8" y1="23" x2="16" y2="23"/>
+        <path d="M21 10l-3 3m0-3l3 3"/>
+      </svg>
+    )
+  },
+  { 
+    id: "text", 
+    label: "Text Only", 
+    description: "Silent guidance for review or demonstrations.",
+    icon: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2"/>
+        <line x1="7" y1="8" x2="17" y2="8"/>
+        <line x1="7" y1="12" x2="13" y2="12"/>
+      </svg>
+    )
+  },
 ];
 
-const TARGET_ICON_OPTIONS: Array<{ id: TargetIconStyle; label: string; copy: string }> = [
-  { id: "reticle", label: "Reticle", copy: "Best for precise targeting." },
-  { id: "crosshair", label: "Crosshair", copy: "Sharper, minimal marker." },
-  { id: "pulse", label: "Pulse", copy: "High-salience for teaching." },
+const TARGET_ICON_OPTIONS: Array<{ id: TargetIconStyle; label: string; description: string }> = [
+  { id: "reticle", label: "Reticle", description: "Best for precise targeting" },
+  { id: "crosshair", label: "Crosshair", description: "Sharper, minimal marker" },
+  { id: "pulse", label: "Pulse", description: "High-visibility for teaching" },
 ];
 
-const TARGET_ASSIST_OPTIONS: Array<{ id: TargetAssistOption; label: string; copy: string }> = [
-  { id: "target-lock", label: "Lock", copy: "Keep marker fixed." },
-  { id: "confidence-halo", label: "Halo", copy: "Show confidence." },
-  { id: "approach-vector", label: "Vector", copy: "Approach direction." },
-  { id: "distance-cue", label: "Distance", copy: "Spacing cue." },
-  { id: "label-anchor", label: "Anchor", copy: "Pin label nearby." },
-  { id: "low-light-boost", label: "Boost", copy: "Dark-field boost." },
+const TARGET_ASSIST_OPTIONS: Array<{ id: TargetAssistOption; label: string; description: string }> = [
+  { id: "target-lock", label: "Lock", description: "Keep marker fixed" },
+  { id: "confidence-halo", label: "Confidence", description: "Show AI confidence" },
+  { id: "approach-vector", label: "Vector", description: "Approach direction" },
+  { id: "distance-cue", label: "Distance", description: "Spacing indicator" },
+  { id: "label-anchor", label: "Labels", description: "Pin zone labels" },
+  { id: "low-light-boost", label: "Low Light", description: "Dark-field boost" },
 ];
 
 // ─── Semantic color mapping ────────────────────────────────────────────────────
-// Keywords are matched case-insensitively. First match wins.
 
 const ZONE_SEMANTIC_MAP: Array<{ keywords: string[]; color: string; label: string }> = [
-  // Danger / critical
-  { keywords: ["danger", "critical", "hazard", "risk", "caution", "warning", "nerve", "phrenic"], color: C.magenta, label: "Danger" },
-  { keywords: ["danger", "critical", "hazard", "risk", "warning", "nerve", "right atrium", "right vent"], color: "#ff2d78", label: "Critical" },
-  // Avoid / caution
-  { keywords: ["avoid", "caution", "adjacent", "proximity", "fat", "epicardial", "fat pad"], color: C.amber, label: "Avoid" },
-  { keywords: ["atrium", "ventricle", "auricle", "pericardium", "fat", "esophagus"], color: "#ffb700", label: "Caution" },
-  // Target / anatomy
-  { keywords: ["target", "aim", "landmark", "root", "annulus", "commissure", "leaflet", "aortic root", "mitral", "tricuspid"], color: C.lime, label: "Target" },
-  { keywords: ["aortic", "root", "annulus", "mv", "tv", "av"], color: "#00e5ff", label: "Valve" },
-  // Tool / instrument
-  { keywords: ["tool", "grasper", "needle", "scissor", "instrument", "cannula", "trocars"], color: "#b44fff", label: "Tool" },
-  // Safe / structure
-  { keywords: ["safe", "structure", "landscape", "reference", "landmarks"], color: "#34d399", label: "Safe" },
+  { keywords: ["danger", "critical", "hazard", "risk", "caution", "warning", "nerve", "phrenic"], color: M.dangerZone, label: "High Risk" },
+  { keywords: ["danger", "critical", "hazard", "risk", "warning", "nerve", "right atrium", "right vent"], color: "#ef4444", label: "Critical" },
+  { keywords: ["avoid", "caution", "adjacent", "proximity", "fat", "epicardial", "fat pad"], color: M.caution, label: "Caution" },
+  { keywords: ["atrium", "ventricle", "auricle", "pericardium", "fat", "esophagus"], color: M.warning, label: "Caution" },
+  { keywords: ["target", "aim", "landmark", "root", "annulus", "commissure", "leaflet", "aortic root", "mitral", "tricuspid"], color: M.safe, label: "Target" },
+  { keywords: ["aortic", "root", "annulus", "mv", "tv", "av"], color: M.primary, label: "Valve" },
+  { keywords: ["tool", "grasper", "needle", "scissor", "instrument", "cannula", "trocars"], color: M.info, label: "Instrument" },
+  { keywords: ["safe", "structure", "landscape", "reference", "landmarks"], color: M.success, label: "Safe" },
 ];
 
 function getSemanticColor(zoneName: string): { color: string; suggestedLabel: string } {
@@ -198,14 +257,15 @@ function getSemanticColor(zoneName: string): { color: string; suggestedLabel: st
       }
     }
   }
-  return { color: C.lime, suggestedLabel: "Zone" };
+  return { color: M.safe, suggestedLabel: "Zone" };
 }
 
 const ZONE_PALETTE = [
-  C.lime, "#00e5ff", "#39ff14", "#76ff03", "#00bfa5",
-  C.amber, "#ffea00", "#ff9800", "#ffd600", "#ff6d00",
-  C.magenta, "#ff1744", "#ff4569", "#ff6b35", "#e5004f",
-  "#b44fff", "#818cf8", "#34d399", "#f472b6", "#fbbf24",
+  M.safe, "#22c55e", "#16a34a", "#15803d", "#166534",
+  M.caution, "#eab308", "#ca8a04", "#a16207", "#854d0e",
+  M.dangerZone, "#ef4444", "#dc2626", "#b91c1c", "#991b1b",
+  M.primary, "#3b82f6", "#2563eb", "#1d4ed8", "#1e40af",
+  M.info, "#06b6d4", "#0891b2", "#0e7490", "#155e75",
 ];
 
 const SAVE_STORAGE_KEY = "cardiovis-phase-config";
@@ -215,8 +275,8 @@ const SAVE_STORAGE_KEY = "cardiovis-phase-config";
 function makePhaseItem(overrides?: Partial<PhaseItem>): PhaseItem {
   return {
     id: overrides?.id ?? crypto.randomUUID(),
-    name: overrides?.name ?? "New Phase",
-    presetId: overrides?.presetId ?? "surgical",
+    name: overrides?.name ?? "Phase",
+    presetId: overrides?.presetId ?? "standard",
     config: { ...DEFAULT_PHASE_CONFIG },
     isCustom: overrides?.isCustom ?? true,
     ...overrides,
@@ -273,7 +333,7 @@ export default function AICopilotLayout({
   // ── Phase state ──
   const [phases, setPhases] = useState<PhaseItem[]>(() => {
     if (typeof window === "undefined") {
-      return [{ id: "phase-1", name: "Phase 1", presetId: "surgical", config: { ...DEFAULT_PHASE_CONFIG }, isCustom: false }];
+      return [{ id: "phase-1", name: "Phase 1", presetId: "standard", config: { ...DEFAULT_PHASE_CONFIG }, isCustom: false }];
     }
     try {
       const saved = localStorage.getItem(SAVE_STORAGE_KEY);
@@ -282,7 +342,7 @@ export default function AICopilotLayout({
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch { /* ignore */ }
-    return [{ id: "phase-1", name: "Phase 1", presetId: "surgical", config: { ...DEFAULT_PHASE_CONFIG }, isCustom: false }];
+    return [{ id: "phase-1", name: "Phase 1", presetId: "standard", config: { ...DEFAULT_PHASE_CONFIG }, isCustom: false }];
   });
   const [activePhaseId, setActivePhaseId] = useState(phases[0].id);
 
@@ -421,8 +481,8 @@ export default function AICopilotLayout({
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden" style={{ backgroundColor: C.bg }}>
-      <CyberpunkHeader
+    <div className="flex h-screen flex-col overflow-hidden bg-gray-50">
+      <MedicalHeader
         selectedFeature={selectedFeature}
         features={features}
         onFeatureChange={(id) => setSelectedFeature(id as FeatureId)}
@@ -447,9 +507,9 @@ export default function AICopilotLayout({
             initialShowToolZones={activePhaseConfig.showToolZones}
             guidanceMode={activePhaseConfig.guidanceMode}
             overlayColors={{
-              target: activePhaseConfig.overlayColors[0]?.color ?? C.lime,
-              avoid: activePhaseConfig.overlayColors[1]?.color ?? C.amber,
-              danger: activePhaseConfig.overlayColors[2]?.color ?? C.magenta,
+              target: activePhaseConfig.overlayColors[0]?.color ?? M.safe,
+              avoid: activePhaseConfig.overlayColors[1]?.color ?? M.caution,
+              danger: activePhaseConfig.overlayColors[2]?.color ?? M.dangerZone,
             }}
             targetIconStyle={activePhaseConfig.targetIconStyle}
           />
@@ -472,9 +532,9 @@ export default function AICopilotLayout({
             initialShowFullLabels={activePhaseConfig.showFullLabels}
             guidanceMode={activePhaseConfig.guidanceMode}
             overlayColors={{
-              target: activePhaseConfig.overlayColors[0]?.color ?? C.lime,
-              avoid: activePhaseConfig.overlayColors[1]?.color ?? C.amber,
-              danger: activePhaseConfig.overlayColors[2]?.color ?? C.magenta,
+              target: activePhaseConfig.overlayColors[0]?.color ?? M.safe,
+              avoid: activePhaseConfig.overlayColors[1]?.color ?? M.caution,
+              danger: activePhaseConfig.overlayColors[2]?.color ?? M.dangerZone,
             }}
           />
         )}
@@ -483,9 +543,9 @@ export default function AICopilotLayout({
   );
 }
 
-// ─── Cyberpunk Header ─────────────────────────────────────────────────────────
+// ─── Medical Header ────────────────────────────────────────────────────────────
 
-function CyberpunkHeader({
+function MedicalHeader({
   selectedFeature,
   features,
   onFeatureChange,
@@ -503,38 +563,27 @@ function CyberpunkHeader({
   onPersonalize: () => void;
 }) {
   return (
-    <header
-      className="flex min-h-[52px] items-center justify-between gap-3 px-4"
-      style={{
-        background: `linear-gradient(180deg, ${C.bg2} 0%, ${C.bg} 100%)`,
-        borderBottom: `1px solid ${C.border}`,
-        boxShadow: `0 0 20px ${C.cyan}08, 0 4px 16px rgba(0,0,0,0.4)`,
-      }}
-    >
-      <div className="flex min-w-0 items-center gap-3">
-        {/* Cyberpunk logo */}
-        <div className="relative flex items-center gap-0">
-          <CornerBrackets size={28} color={C.cyan} />
-          <span
-            className="ml-1 text-sm font-black tracking-[0.2em] uppercase"
-            style={{ color: C.cyan, textShadow: `0 0 10px ${C.cyan}80` }}
-          >
-            CV
-          </span>
+    <header className="flex min-h-[56px] items-center justify-between gap-4 border-b border-gray-200 bg-white px-6">
+      <div className="flex min-w-0 items-center gap-4">
+        {/* Medical Logo */}
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-blue-600">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-gray-900">CARDIOVIS</div>
+            <div className="text-xs text-gray-500">Surgical Guidance</div>
+          </div>
         </div>
 
-        <div className="h-5 w-px" style={{ background: `linear-gradient(180deg, transparent, ${C.border}, transparent)` }} />
+        <div className="h-8 w-px bg-gray-200" />
 
         <select
           value={selectedFeature}
           onChange={(e) => onFeatureChange(e.target.value)}
-          className="h-8 rounded border text-xs font-medium outline-none transition-all"
-          style={{
-            background: `${C.bg}80`,
-            borderColor: C.border,
-            color: C.text,
-            boxShadow: `inset 0 0 8px ${C.cyan}08`,
-          }}
+          className="h-9 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none transition-colors hover:border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         >
           {features.map((f) => (
             <option key={f.id} value={f.id} disabled={!f.enabled}>
@@ -546,66 +595,34 @@ function CyberpunkHeader({
         <button
           type="button"
           onClick={onTabToggle}
-          className="h-8 rounded border px-3 text-xs font-medium transition-all hover:border-cyan-500/50"
-          style={{
-            background: `${C.bg}80`,
-            borderColor: C.border,
-            color: C.textDim,
-            boxShadow: `inset 0 0 8px ${C.cyan}05`,
-          }}
+          className="h-9 rounded-lg border border-gray-200 bg-white px-4 text-sm text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50"
         >
-          {activeTab === "video" ? "Dataset" : "Video"}
+          {activeTab === "video" ? "Dataset Preview" : "Hazard Awareness"}
         </button>
       </div>
 
-      <div className="flex items-center gap-2">
-        <span
-          className="rounded border px-3 py-1 text-[10px] font-bold uppercase tracking-widest"
-          style={{
-            borderColor: `${C.cyan}40`,
-            color: C.cyan,
-            background: `${C.cyan}10`,
-            boxShadow: `0 0 8px ${C.cyan}20`,
-          }}
-        >
-          {guidanceMode}
+      <div className="flex items-center gap-3">
+        <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+          {guidanceMode === "both" ? "Voice + Text" : guidanceMode === "voice" ? "Voice" : "Text Only"}
         </span>
 
         <button
           type="button"
           onClick={onPersonalize}
-          className="h-8 rounded border px-3 text-xs font-medium transition-all"
-          style={{
-            background: `${C.purple}15`,
-            borderColor: `${C.purple}40`,
-            color: C.purple,
-            boxShadow: `0 0 8px ${C.purple}15`,
-          }}
+          className="flex h-9 items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 text-sm font-medium text-gray-600 transition-colors hover:border-gray-300 hover:bg-gray-50"
         >
-          Personalize
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.82 1.18V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.18-2.82V9a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.82 1.18l.06.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.82-1.18V9a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0-1.18 1.82l.06.06a2 2 0 0 1 2.83 2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82V9z"/>
+          </svg>
+          Settings
         </button>
       </div>
     </header>
   );
 }
 
-// ─── Corner Brackets ──────────────────────────────────────────────────────────
-
-function CornerBrackets({ size = 24, color = C.cyan, thickness = 2 }: { size?: number; color?: string; thickness?: number }) {
-  const s = size;
-  const t = thickness;
-  const g = 3;
-  return (
-    <svg width={s} height={s} viewBox={`0 0 ${s} ${s}`} className="block shrink-0">
-      <path d={`M${t / 2} ${g} L${t / 2} ${t / 2} L${g} ${t / 2}`} fill="none" stroke={color} strokeWidth={t} strokeLinecap="square" />
-      <path d={`M${s - g} ${t / 2} L${s - t / 2} ${t / 2} L${s - t / 2} ${g}`} fill="none" stroke={color} strokeWidth={t} strokeLinecap="square" />
-      <path d={`M${t / 2} ${s - g} L${t / 2} ${s - t / 2} L${g} ${s - t / 2}`} fill="none" stroke={color} strokeWidth={t} strokeLinecap="square" />
-      <path d={`M${s - g} ${s - t / 2} L${s - t / 2} ${s - t / 2} L${s - t / 2} ${s - g}`} fill="none" stroke={color} strokeWidth={t} strokeLinecap="square" />
-    </svg>
-  );
-}
-
-// ─── Setup Wizard ────────────────────────────────────────────────────────────
+// ─── Setup Wizard - Medical Clean Design ──────────────────────────────────────
 
 function SetupWizard({
   phases,
@@ -629,8 +646,6 @@ function SetupWizard({
   const [renameValue, setRenameValue] = useState("");
   const [saveFlash, setSaveFlash] = useState(false);
   const [previewHint, setPreviewHint] = useState<string>("guidance");
-  const [draggedId, setDraggedId] = useState<string | null>(null);
-  const [dragOverId, setDragOverId] = useState<string | null>(null);
 
   const activePhase = phases.find((p) => p.id === activePhaseId) ?? phases[0];
 
@@ -644,296 +659,197 @@ function SetupWizard({
     setRenamingId(null);
   };
 
-  const startDrag = (id: string) => setDraggedId(id);
-  const overDrag = (e: React.DragEvent, id: string) => { e.preventDefault(); setDragOverId(id); };
-  const endDrag = () => { setDraggedId(null); setDragOverId(null); };
-
   return (
-    <div
-      className="relative flex h-screen w-screen overflow-hidden"
-      style={{ backgroundColor: C.bg }}
-    >
-      {/* ── Animated grid background ── */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          backgroundImage: `
-            linear-gradient(${C.gridLine}18 1px, transparent 1px),
-            linear-gradient(90deg, ${C.gridLine}18 1px, transparent 1px)
-          `,
-          backgroundSize: "40px 40px",
-          backgroundPosition: `0 0px`,
-        }}
-      />
-      {/* Scanline overlay */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,229,255,0.3) 2px, rgba(0,229,255,0.3) 4px)",
-        }}
-      />
-
-      {/* Radial glow */}
-      <div
-        className="pointer-events-none absolute left-1/4 top-0 z-0 h-96 w-96 -translate-x-1/2 rounded-full opacity-20 blur-3xl"
-        style={{ background: `radial-gradient(circle, ${C.cyan}30, transparent 70%)` }}
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-1/4 z-0 h-96 w-96 translate-x-1/2 rounded-full opacity-15 blur-3xl"
-        style={{ background: `radial-gradient(circle, ${C.magenta}30, transparent 70%)` }}
-      />
-
-      {/* ── Left panel ── */}
-      <aside
-        className="relative z-10 flex w-64 shrink-0 flex-col"
-        style={{
-          background: `linear-gradient(180deg, ${C.bg2}ee 0%, ${C.bg}ee 100%)`,
-          borderRight: `1px solid ${C.border}`,
-          boxShadow: `4px 0 24px rgba(0,0,0,0.4), inset -1px 0 0 ${C.cyan}15`,
-        }}
-      >
+    <div className="relative flex h-screen w-screen overflow-hidden bg-gray-50">
+      {/* ── Left Panel: Phase Manager ── */}
+      <aside className="flex w-72 shrink-0 flex-col border-r border-gray-200 bg-white">
         {/* Header */}
-        <div className="border-b border-white/[0.05] px-4 py-5" style={{ borderColor: `${C.border}60` }}>
-          <div className="flex items-center gap-2">
-            <CornerBrackets size={22} color={C.cyan} thickness={1.5} />
-            <span
-              className="text-[10px] font-black uppercase tracking-[0.25em]"
-              style={{ color: C.cyan, textShadow: `0 0 8px ${C.cyan}60` }}
-            >
-              Cardiovis
-            </span>
+        <div className="border-b border-gray-200 px-5 py-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" className="text-blue-600">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <div className="text-base font-semibold text-gray-900">CARDIOVIS</div>
+              <div className="text-xs text-gray-500">Procedure Configuration</div>
+            </div>
           </div>
-          <div className="mt-4 flex items-center gap-2">
-            <div
-              className="h-px flex-1"
-              style={{ background: `linear-gradient(90deg, ${C.cyan}, transparent)` }}
-            />
-            <span
-              className="text-[9px] font-bold uppercase tracking-[0.2em]"
-              style={{ color: C.textDim }}
-            >
-              Phase Manager
-            </span>
+          
+          <div className="mt-4">
+            <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Phase Manager</p>
+            <p className="mt-1 text-sm text-gray-600 leading-relaxed">
+              Configure each phase independently for optimal surgical guidance.
+            </p>
           </div>
-          <p className="mt-2 text-xs leading-relaxed" style={{ color: C.textDim }}>
-            Configure each phase independently for optimal surgical guidance.
-          </p>
         </div>
 
-        {/* Phase list */}
-        <div className="flex-1 overflow-y-auto px-3 py-4">
-          <div className="mb-1 flex items-center justify-between px-1">
-            <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: C.textDarker }}>
-              Phases
-            </span>
-            <span
-              className="text-[9px] font-mono font-bold"
-              style={{ color: C.cyan, textShadow: `0 0 6px ${C.cyan}60` }}
-            >
-              {phases.length.toString().padStart(2, "0")}
+        {/* Phase List */}
+        <div className="flex-1 overflow-y-auto p-4">
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">Phases</span>
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600">
+              {phases.length}
             </span>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             {phases.map((phase, idx) => {
               const isActive = phase.id === activePhaseId;
-              const isDragOver = phase.id === dragOverId;
-              const isDragging = phase.id === draggedId;
               return (
-                <div
+                <button
                   key={phase.id}
-                  draggable
-                  onDragStart={() => startDrag(phase.id)}
-                  onDragOver={(e) => overDrag(e, phase.id)}
-                  onDragLeave={() => setDragOverId(null)}
-                  onDrop={() => endDrag()}
-                  onDragEnd={endDrag}
                   onClick={() => onSelectPhase(phase.id)}
-                  className={`
-                    group relative cursor-pointer rounded transition-all duration-150
-                    ${isDragging ? "opacity-30 scale-95" : ""}
-                  `}
-                  style={
-                    isDragOver
-                      ? { borderColor: C.cyan, backgroundColor: `${C.cyan}10`, transform: "scale(1.02)" }
-                      : isActive
-                      ? {
-                          background: `linear-gradient(135deg, ${C.bg3} 0%, ${C.cyan}08 100%)`,
-                          borderColor: `${C.cyan}50`,
-                          boxShadow: `0 0 12px ${C.cyan}15, inset 0 0 8px ${C.cyan}08`,
-                        }
-                      : {
-                          background: `${C.bg3}`,
-                          borderColor: `${C.border}60`,
-                        }
-                  }
+                  className={`group relative flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-all ${
+                    isActive 
+                      ? "bg-blue-50 border border-blue-200" 
+                      : "bg-white border border-gray-200 hover:bg-gray-50 hover:border-gray-300"
+                  }`}
                 >
-                  {/* Active top accent line */}
-                  {isActive && (
-                    <div
-                      className="absolute -left-3 top-1/2 h-4 w-1.5 -translate-y-1/2 rounded-r"
-                      style={{
-                        background: `linear-gradient(180deg, ${C.cyan}, ${C.cyan}60)`,
-                        boxShadow: `0 0 8px ${C.cyan}`,
+                  {/* Phase number badge */}
+                  <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold ${
+                    isActive 
+                      ? "bg-blue-600 text-white" 
+                      : "bg-gray-100 text-gray-600"
+                  }`}>
+                    {idx + 1}
+                  </div>
+
+                  {/* Phase name */}
+                  {renamingId === phase.id ? (
+                    <input
+                      autoFocus
+                      value={renameValue}
+                      onChange={(e) => setRenameValue(e.target.value)}
+                      onBlur={commitRename}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") commitRename();
+                        if (e.key === "Escape") setRenamingId(null);
                       }}
+                      onClick={(e) => e.stopPropagation()}
+                      className="min-w-0 flex-1 bg-transparent text-sm font-medium text-gray-900 outline-none border-b-2 border-blue-500"
                     />
+                  ) : (
+                    <span className={`min-w-0 flex-1 truncate text-sm font-medium ${isActive ? "text-blue-900" : "text-gray-700"}`}>
+                      {phase.name}
+                    </span>
                   )}
 
-                  <div className="flex items-center gap-2 px-3 py-2.5">
-                    {/* Drag handle */}
-                    <span
-                      className="cursor-grab text-[10px] opacity-0 transition-opacity group-hover:opacity-60 active:cursor-grabbing"
-                      style={{ color: C.textDim }}
-                    >
-                      ⣿
-                    </span>
-
-                    {/* Phase number */}
-                    <div
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded text-[10px] font-black"
-                      style={
-                        isActive
-                          ? { background: `${phase.config.overlayColors[0]?.color ?? C.magenta}25`, color: phase.config.overlayColors[0]?.color ?? C.magenta, boxShadow: `0 0 8px ${phase.config.overlayColors[0]?.color ?? C.magenta}40` }
-                          : { background: `${C.border}40`, color: C.textDim }
-                      }
-                    >
-                      {idx + 1}
-                    </div>
-
-                    {/* Name */}
-                    {renamingId === phase.id ? (
-                      <input
-                        autoFocus
-                        value={renameValue}
-                        onChange={(e) => setRenameValue(e.target.value)}
-                        onBlur={commitRename}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") commitRename();
-                          if (e.key === "Escape") setRenamingId(null);
-                        }}
-                        onClick={(e) => e.stopPropagation()}
-                        className="min-w-0 flex-1 bg-transparent text-xs font-bold outline-none"
-                        style={{ color: C.text, borderBottom: `1px solid ${C.cyan}` }}
-                      />
-                    ) : (
-                      <span
-                        className={`min-w-0 flex-1 truncate text-xs font-bold ${isActive ? "" : ""}`}
-                        style={{ color: isActive ? C.text : C.textDim }}
-                      >
-                        {phase.name}
-                      </span>
-                    )}
-                  </div>
-
                   {/* Action buttons */}
-                  <div
-                    className={`absolute right-2 top-1/2 -translate-y-1/2 items-center gap-0.5 ${isActive ? "flex" : "hidden group-hover:flex"}`}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <IconBtn title="Rename" onClick={() => startRename(phase)}>
-                      <PencilIcon />
-                    </IconBtn>
-                    <IconBtn title="Duplicate" onClick={() => onDuplicatePhase(phase.id)}>
-                      <DuplicateIcon />
-                    </IconBtn>
+                  <div className={`absolute right-2 top-1/2 -translate-y-1/2 items-center gap-1 ${isActive ? "flex" : "hidden group-hover:flex"}`}>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); startRename(phase); }}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-600"
+                      title="Rename"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                      </svg>
+                    </button>
+                    <button
+                      onClick={(e) => { e.stopPropagation(); onDuplicatePhase(phase.id); }}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-200 hover:text-gray-600"
+                      title="Duplicate"
+                    >
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                    </button>
                     {phases.length > 1 && (
-                      <IconBtn
+                      <button
+                        onClick={(e) => { e.stopPropagation(); onDeletePhase(phase.id); }}
+                        className="flex h-7 w-7 items-center justify-center rounded-lg text-gray-400 hover:bg-red-100 hover:text-red-600"
                         title="Delete"
-                        onClick={() => onDeletePhase(phase.id)}
-                        hoverColor={C.magenta}
                       >
-                        <TrashIcon />
-                      </IconBtn>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <polyline points="3 6 5 6 21 6"/>
+                          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        </svg>
+                      </button>
                     )}
                   </div>
-                </div>
+                </button>
               );
             })}
           </div>
 
-          {/* Add phase */}
+          {/* Add Phase Button */}
           <button
             type="button"
             onClick={onAddPhase}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded py-2 text-xs font-bold uppercase tracking-wider transition-all"
-            style={{
-              border: `1px dashed ${C.border}`,
-              color: C.textDim,
-            }}
+            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:border-gray-400 hover:bg-gray-50 hover:text-gray-700"
           >
-            <PlusIcon />
-            Add phase
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Phase
           </button>
         </div>
 
         {/* Footer */}
-        <div className="border-t px-4 py-4 space-y-2" style={{ borderColor: `${C.border}60` }}>
+        <div className="border-t border-gray-200 p-4 space-y-2">
           <button
             type="button"
-            onClick={() => { onSave(); setSaveFlash(true); setTimeout(() => setSaveFlash(false), 1200); }}
-            className="flex w-full items-center justify-center gap-2 rounded py-2.5 text-xs font-bold uppercase tracking-wider transition-all"
-            style={{
-              border: `1px solid ${saveFlash ? C.lime : C.border}`,
-              color: saveFlash ? C.lime : C.textDim,
-              background: saveFlash ? `${C.lime}10` : "transparent",
-              boxShadow: saveFlash ? `0 0 12px ${C.lime}30` : "none",
-            }}
+            onClick={() => { onSave(); setSaveFlash(true); setTimeout(() => setSaveFlash(false), 1500); }}
+            className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition-all ${
+              saveFlash 
+                ? "bg-emerald-50 text-emerald-700 border border-emerald-200" 
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
           >
-            <SaveIcon />
-            {saveFlash ? "Saved!" : "Save config"}
+            {saveFlash ? (
+              <>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Configuration Saved
+              </>
+            ) : (
+              <>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                  <polyline points="17 21 17 13 7 13 7 21"/>
+                  <polyline points="7 3 7 8 15 8"/>
+                </svg>
+                Save Configuration
+              </>
+            )}
           </button>
+          
           <button
             type="button"
             onClick={onEnter}
-            className="group relative flex w-full items-center justify-center gap-2 rounded py-3 text-sm font-black uppercase tracking-wider text-black transition-all hover:scale-[1.02] active:scale-[0.98]"
-            style={{
-              background: `linear-gradient(135deg, ${C.cyan} 0%, ${C.cyanDim} 100%)`,
-              boxShadow: `0 0 20px ${C.cyan}40, 0 4px 12px rgba(0,0,0,0.4)`,
-            }}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
           >
-            <CornerBrackets size={16} color="#000" thickness={2} />
-            <span>Enter workspace</span>
-            <span
-              className="transition-transform group-hover:translate-x-1"
-              style={{ textShadow: "none" }}
-            >
-              →
-            </span>
+            Enter Workspace
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
           </button>
         </div>
       </aside>
 
-      {/* ── Right panel ── */}
-      <main className="relative z-10 flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden">
-        {/* Top bar */}
-        <div
-          className="flex items-center justify-between px-6 py-3 shrink-0"
-          style={{
-            borderBottom: `1px solid ${C.border}`,
-            background: `${C.bg2}80`,
-            boxShadow: `0 4px 16px rgba(0,0,0,0.3)`,
-          }}
-        >
-          <div className="flex items-center gap-3">
-            <CornerBrackets size={20} color={C.cyan} thickness={1.5} />
-            <div>
-              <h3 className="text-sm font-black uppercase tracking-wide" style={{ color: C.text }}>
-                {activePhase?.name ?? "Phase"}
-              </h3>
-              <p className="text-[10px]" style={{ color: C.textDim }}>
-                Configure overlay settings for this phase
-              </p>
-            </div>
+      {/* ── Right Panel: Configuration ── */}
+      <main className="flex flex-1 flex-col min-w-0 min-h-0 overflow-hidden">
+        {/* Top Bar */}
+        <div className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4">
+          <div>
+            <h2 className="text-lg font-semibold text-gray-900">
+              {activePhase?.name ?? "Phase"} Configuration
+            </h2>
+            <p className="text-sm text-gray-500">
+              Adjust settings for this surgical phase
+            </p>
           </div>
 
           {/* Presets */}
           <div className="flex items-center gap-2">
-            <span
-              className="text-[9px] font-bold uppercase tracking-widest"
-              style={{ color: C.textDarker }}
-            >
-              Presets:
-            </span>
+            <span className="text-sm text-gray-500">Presets:</span>
             {PRESET_KEYS.map((key) => {
               const preset = PRESETS[key];
               const isActive = activePhase?.presetId === key;
@@ -942,21 +858,12 @@ function SetupWizard({
                   key={key}
                   type="button"
                   onClick={() => onApplyPreset(key)}
-                  className="rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-wider transition-all"
-                  style={
+                  title={preset.description}
+                  className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? {
-                          borderColor: C.cyan,
-                          color: C.cyan,
-                          background: `${C.cyan}15`,
-                          boxShadow: `0 0 8px ${C.cyan}30`,
-                        }
-                      : {
-                          borderColor: `${C.border}80`,
-                          color: C.textDim,
-                          background: `${C.bg3}`,
-                        }
-                  }
+                      ? "border-blue-300 bg-blue-50 text-blue-700"
+                      : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                  }`}
                 >
                   {preset.label}
                 </button>
@@ -965,19 +872,18 @@ function SetupWizard({
           </div>
         </div>
 
-        {/* Scrollable config area */}
+        {/* Scrollable Config Area */}
         <div className="flex flex-1 overflow-y-auto">
-          <div className="grid w-full grid-cols-[1fr_440px] gap-0">
-
-            {/* ── Left: Config ── */}
-            <div className="space-y-6 px-6 py-5" style={{ borderRight: `1px solid ${C.border}40` }}>
-
-              {/* Guidance mode */}
-              <CyberSection
+          <div className="grid w-full grid-cols-[1fr_400px] gap-0">
+            {/* ── Left: Configuration Options ── */}
+            <div className="space-y-6 overflow-y-auto px-6 py-5" style={{ borderRight: `1px solid ${M.border}` }}>
+              
+              {/* Guidance Mode */}
+              <MedicalSection
                 label="Guidance Mode"
-                hint="How the copilot communicates with the surgeon."
+                description="How the copilot communicates with the surgeon."
               >
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-3">
                   {GUIDANCE_OPTIONS.map((opt) => {
                     const isActive = activePhaseConfig.guidanceMode === opt.id;
                     return (
@@ -986,40 +892,31 @@ function SetupWizard({
                         type="button"
                         onClick={() => onUpdateConfig({ guidanceMode: opt.id })}
                         onMouseEnter={() => setPreviewHint("guidance")}
-                        className="flex flex-col items-center gap-2 rounded py-3 text-center transition-all"
-                        style={
+                        className={`flex flex-col items-center gap-3 rounded-xl p-4 text-center transition-all ${
                           isActive
-                            ? {
-                                borderColor: `${C.cyan}60`,
-                                background: `${C.cyan}10`,
-                                boxShadow: `0 0 10px ${C.cyan}20, inset 0 0 8px ${C.cyan}08`,
-                              }
-                            : {
-                                borderColor: `${C.border}60`,
-                                background: `${C.bg3}`,
-                              }
-                        }
+                            ? "border-2 border-blue-500 bg-blue-50"
+                            : "border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                        }`}
                       >
-                        <GuidanceIcon mode={opt.id} active={isActive} />
-                        <span
-                          className="text-xs font-bold uppercase tracking-wider"
-                          style={{ color: isActive ? C.cyan : C.textDim }}
-                        >
+                        <div className={isActive ? "text-blue-600" : "text-gray-400"}>
+                          {opt.icon}
+                        </div>
+                        <span className={`text-sm font-medium ${isActive ? "text-blue-700" : "text-gray-700"}`}>
                           {opt.label}
                         </span>
                       </button>
                     );
                   })}
                 </div>
-                <p className="mt-2 text-xs" style={{ color: C.textDim }}>
-                  {GUIDANCE_OPTIONS.find((o) => o.id === activePhaseConfig.guidanceMode)?.copy}
+                <p className="mt-3 text-sm text-gray-500">
+                  {GUIDANCE_OPTIONS.find((o) => o.id === activePhaseConfig.guidanceMode)?.description}
                 </p>
-              </CyberSection>
+              </MedicalSection>
 
-              {/* Zone colors */}
-              <CyberSection
+              {/* Zone Colors */}
+              <MedicalSection
                 label="Zone Colors"
-                hint="Name each anatomical region and assign it a neon color."
+                description="Define anatomical regions and their alert colors."
               >
                 <div className="space-y-3">
                   {activePhaseConfig.overlayColors.map((zone) => (
@@ -1031,25 +928,26 @@ function SetupWizard({
                     />
                   ))}
 
-                  {/* Add zone */}
                   <button
                     type="button"
                     onClick={onAddZone}
-                    className="flex w-full items-center justify-center gap-2 rounded py-2 text-xs font-bold uppercase tracking-wider transition-all"
-                    style={{ border: `1px dashed ${C.border}`, color: C.textDim }}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 py-2.5 text-sm font-medium text-gray-500 transition-colors hover:border-gray-400 hover:bg-gray-50 hover:text-gray-700"
                   >
-                    <PlusIcon />
-                    Add zone
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <line x1="12" y1="5" x2="12" y2="19"/>
+                      <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Zone
                   </button>
                 </div>
-              </CyberSection>
+              </MedicalSection>
 
-              {/* Target icon */}
-              <CyberSection
+              {/* Target Icon */}
+              <MedicalSection
                 label="Target Icon"
-                hint="Choose the visual reticle used for targeting."
+                description="Choose the visual marker for targeting."
               >
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-3 gap-3">
                   {TARGET_ICON_OPTIONS.map((opt) => {
                     const isActive = activePhaseConfig.targetIconStyle === opt.id;
                     return (
@@ -1058,37 +956,29 @@ function SetupWizard({
                         type="button"
                         onClick={() => onUpdateConfig({ targetIconStyle: opt.id })}
                         onMouseEnter={() => setPreviewHint("target")}
-                        className="flex flex-col items-center gap-2 rounded py-3 transition-all"
-                        style={
+                        className={`flex flex-col items-center gap-2 rounded-xl p-4 transition-all ${
                           isActive
-                            ? {
-                                borderColor: `${C.lime}60`,
-                                background: `${C.lime}08`,
-                                boxShadow: `0 0 10px ${C.lime}20`,
-                              }
-                            : {
-                                borderColor: `${C.border}60`,
-                                background: `${C.bg3}`,
-                              }
-                        }
+                            ? "border-2 border-green-500 bg-green-50"
+                            : "border border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
+                        }`}
                       >
-                        <TargetIconPreview styleName={opt.id} color={activePhaseConfig.overlayColors[0]?.color ?? C.lime} />
-                        <span className="text-xs font-bold" style={{ color: isActive ? C.lime : C.textDim }}>
+                        <TargetIconPreview styleName={opt.id} color={activePhaseConfig.overlayColors[0]?.color ?? M.safe} />
+                        <span className={`text-sm font-medium ${isActive ? "text-green-700" : "text-gray-700"}`}>
                           {opt.label}
                         </span>
-                        <span className="text-[10px]" style={{ color: C.textDarker }}>{opt.copy}</span>
+                        <span className="text-xs text-gray-400">{opt.description}</span>
                       </button>
                     );
                   })}
                 </div>
-              </CyberSection>
+              </MedicalSection>
 
-              {/* Target behavior */}
-              <CyberSection
+              {/* Target Behavior */}
+              <MedicalSection
                 label="Target Behavior"
-                hint="Select which assist features are active."
+                description="Select which assist features are active."
               >
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   {TARGET_ASSIST_OPTIONS.map((opt) => {
                     const isActive = activePhaseConfig.targetAssistOptions.includes(opt.id);
                     return (
@@ -1097,105 +987,79 @@ function SetupWizard({
                         type="button"
                         onClick={() => onToggleTargetAssist(opt.id)}
                         onMouseEnter={() => setPreviewHint("target")}
-                        className="flex items-center gap-2 rounded px-3 py-2.5 text-left transition-all"
-                        style={
+                        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-left transition-all ${
                           isActive
-                            ? {
-                                borderColor: `${C.lime}40`,
-                                background: `${C.lime}08`,
-                                boxShadow: `0 0 8px ${C.lime}15`,
-                              }
-                            : {
-                                borderColor: `${C.border}60`,
-                                background: `${C.bg3}`,
-                              }
-                        }
+                            ? "border border-green-200 bg-green-50"
+                            : "border border-gray-200 bg-white hover:bg-gray-50"
+                        }`}
                       >
-                        <span
-                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded"
-                          style={
-                            isActive
-                              ? { background: C.lime, boxShadow: `0 0 6px ${C.lime}` }
-                              : { border: `1px solid ${C.border}`, background: "transparent" }
-                          }
-                        >
-                          {isActive && <CheckIcon />}
-                        </span>
+                        <div className={`flex h-5 w-5 shrink-0 items-center justify-center rounded ${
+                          isActive ? "bg-green-500" : "border border-gray-300 bg-white"
+                        }`}>
+                          {isActive && (
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
+                              <polyline points="20 6 9 17 4 12"/>
+                            </svg>
+                          )}
+                        </div>
                         <div>
-                          <div className="text-xs font-bold" style={{ color: isActive ? C.lime : C.textDim }}>
+                          <div className={`text-sm font-medium ${isActive ? "text-green-700" : "text-gray-700"}`}>
                             {opt.label}
                           </div>
-                          <div className="text-[10px]" style={{ color: C.textDarker }}>{opt.copy}</div>
+                          <div className="text-xs text-gray-400">{opt.description}</div>
                         </div>
                       </button>
                     );
                   })}
                 </div>
-              </CyberSection>
+              </MedicalSection>
 
-              {/* Visual assist */}
-              <CyberSection
-                label="Visual Assist"
-                hint="General display options."
+              {/* Visual Assist */}
+              <MedicalSection
+                label="Visual Display"
+                description="General display options."
               >
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <CyberToggle
-                    label="Overlay"
+                <div className="grid grid-cols-2 gap-3">
+                  <MedicalToggle
+                    label="Show Overlays"
+                    description="Display zone boundaries"
                     active={activePhaseConfig.showOverlay}
                     onClick={() => onUpdateConfig({ showOverlay: !activePhaseConfig.showOverlay })}
                   />
-                  <CyberToggle
-                    label="Full labels"
+                  <MedicalToggle
+                    label="Full Labels"
+                    description="Show complete zone names"
                     active={activePhaseConfig.showFullLabels}
                     onClick={() => onUpdateConfig({ showFullLabels: !activePhaseConfig.showFullLabels })}
                   />
-                  <CyberToggle
-                    label="Tool zones"
+                  <MedicalToggle
+                    label="Tool Zones"
+                    description="Highlight instrument areas"
                     active={activePhaseConfig.showToolZones}
                     onClick={() => onUpdateConfig({ showToolZones: !activePhaseConfig.showToolZones })}
                   />
-                  <CyberRiskToggle
+                  <MedicalRiskToggle
                     value={activePhaseConfig.riskSensitivity}
                     onChange={(v) => onUpdateConfig({ riskSensitivity: v })}
                   />
                 </div>
-              </CyberSection>
+              </MedicalSection>
             </div>
 
             {/* ── Right: Live Preview ── */}
-            <div
-              className="flex flex-col"
-              style={{ background: `${C.bg}80` }}
-            >
-              <div
-                className="flex items-center gap-2 border-b px-4 py-3"
-                style={{ borderColor: `${C.border}40` }}
-              >
-                <div
-                  className="h-2 w-2 rounded-full"
-                  style={{
-                    background: C.lime,
-                    boxShadow: `0 0 8px ${C.lime}`,
-                    animation: "pulse 2s ease-in-out infinite",
-                  }}
-                />
-                <span
-                  className="text-[10px] font-bold uppercase tracking-widest"
-                  style={{ color: C.lime, textShadow: `0 0 8px ${C.lime}60` }}
-                >
+            <div className="flex flex-col bg-gray-50">
+              <div className="flex items-center gap-2 border-b border-gray-200 bg-white px-4 py-3">
+                <div className="flex h-3 w-3 items-center justify-center">
+                  <div className="h-2 w-2 rounded-full bg-emerald-500" />
+                </div>
+                <span className="text-sm font-medium text-gray-700">
                   Live Preview
                 </span>
-                <div className="ml-auto flex gap-1">
-                  <span className="text-[9px] font-mono font-bold" style={{ color: C.textDarker }}>
-                    SYS.01
-                  </span>
-                </div>
               </div>
               <div className="flex-1 overflow-y-auto p-4">
-                <CyberpunkPreview
+                <MedicalPreview
                   config={activePhaseConfig}
                   hint={previewHint}
-                  onHintChange={setPreviewHint}
                 />
               </div>
             </div>
@@ -1206,83 +1070,71 @@ function SetupWizard({
   );
 }
 
-// ─── Cyberpunk Section ───────────────────────────────────────────────────────
+// ─── Medical Section ───────────────────────────────────────────────────────────
 
-function CyberSection({
+function MedicalSection({
   label,
-  hint,
+  description,
   children,
 }: {
   label: string;
-  hint: string;
+  description: string;
   children: React.ReactNode;
 }) {
   return (
-    <section
-      className="rounded-lg p-4"
-      style={{
-        background: `${C.bg3}`,
-        border: `1px solid ${C.border}40`,
-        boxShadow: `0 0 12px ${C.cyan}05`,
-      }}
-    >
-      <div className="mb-3 flex items-center gap-2">
-        <CornerBrackets size={14} color={C.cyan} thickness={1} />
-        <div>
-          <h3
-            className="text-xs font-black uppercase tracking-widest"
-            style={{ color: C.cyan, textShadow: `0 0 8px ${C.cyan}50` }}
-          >
-            {label}
-          </h3>
-          <p className="text-[10px]" style={{ color: C.textDim }}>{hint}</p>
-        </div>
+    <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="mb-4">
+        <h3 className="text-sm font-semibold text-gray-900">
+          {label}
+        </h3>
+        <p className="mt-1 text-sm text-gray-500">{description}</p>
       </div>
       {children}
     </section>
   );
 }
 
-// ─── Cyberpunk Toggle ─────────────────────────────────────────────────────────
+// ─── Medical Toggle ────────────────────────────────────────────────────────────
 
-function CyberToggle({ label, active, onClick }: { label: string; active: boolean; onClick: () => void }) {
+function MedicalToggle({ 
+  label, 
+  description,
+  active, 
+  onClick 
+}: { 
+  label: string; 
+  description?: string;
+  active: boolean; 
+  onClick: () => void 
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex items-center justify-between rounded px-3 py-2.5 text-left transition-all"
-      style={
+      className={`flex items-center justify-between rounded-xl px-4 py-3 text-left transition-all ${
         active
-          ? {
-              borderColor: `${C.cyan}50`,
-              background: `${C.cyan}10`,
-              boxShadow: `0 0 8px ${C.cyan}15`,
-            }
-          : {
-              borderColor: `${C.border}60`,
-              background: `${C.bg3}`,
-            }
-      }
+          ? "border border-blue-200 bg-blue-50"
+          : "border border-gray-200 bg-white hover:bg-gray-50"
+      }`}
     >
-      <span className="text-xs font-bold" style={{ color: active ? C.cyan : C.textDim }}>
-        {label}
-      </span>
-      <span
-        className="h-5 w-10 shrink-0 rounded-full p-0.5 transition-colors"
-        style={{ background: active ? C.cyan : C.border }}
-      >
-        <span
-          className="block h-4 w-4 rounded-full bg-white shadow transition-transform"
-          style={{ transform: active ? "translateX(20px)" : "translateX(0)", boxShadow: active ? `0 0 8px ${C.cyan}` : "none" }}
-        />
-      </span>
+      <div>
+        <div className={`text-sm font-medium ${active ? "text-blue-700" : "text-gray-700"}`}>
+          {label}
+        </div>
+        {description && (
+          <div className="text-xs text-gray-400">{description}</div>
+        )}
+      </div>
+      <div className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${active ? "bg-blue-600" : "bg-gray-300"}`}>
+        <div className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform ${active ? "translate-x-5" : "translate-x-0.5"}`} />
+      </div>
     </button>
   );
 }
 
 // ─── Risk Toggle ──────────────────────────────────────────────────────────────
 
-function CyberRiskToggle({
+function MedicalRiskToggle({
   value,
   onChange,
 }: {
@@ -1293,156 +1145,19 @@ function CyberRiskToggle({
     <button
       type="button"
       onClick={() => onChange(value === "standard" ? "high" : "standard")}
-      className="flex flex-col items-center gap-1 rounded px-3 py-2.5 text-center transition-all"
-      style={
+      className={`flex flex-col items-center gap-1 rounded-xl px-4 py-3 text-center transition-all ${
         value === "high"
-          ? {
-              borderColor: `${C.magenta}60`,
-              background: `${C.magenta}10`,
-              boxShadow: `0 0 8px ${C.magenta}15`,
-            }
-          : {
-              borderColor: `${C.border}60`,
-              background: `${C.bg3}`,
-            }
-      }
+          ? "border border-red-200 bg-red-50"
+          : "border border-gray-200 bg-white hover:bg-gray-50"
+      }`}
     >
-      <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: C.textDim }}>
-        Risk
+      <span className="text-xs font-medium text-gray-500">Risk Sensitivity</span>
+      <span className={`text-sm font-semibold ${value === "high" ? "text-red-600" : "text-gray-600"}`}>
+        {value === "high" ? "High" : "Standard"}
       </span>
-      <span
-        className="text-[10px] font-black uppercase tracking-wider"
-        style={{ color: value === "high" ? C.magenta : C.textDarker }}
-      >
-        {value}
-      </span>
-    </button>
-  );
-}
-
-// ─── Icons ────────────────────────────────────────────────────────────────────
-
-function PlusIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-      <line x1="12" y1="5" x2="12" y2="19" />
-      <line x1="5" y1="12" x2="19" y2="12" />
-    </svg>
-  );
-}
-
-function PencilIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-      <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-    </svg>
-  );
-}
-
-function DuplicateIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
-}
-
-function TrashIcon() {
-  return (
-    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="3 6 5 6 21 6" />
-      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
-      <path d="M10 11v6M14 11v6" />
-      <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
-    </svg>
-  );
-}
-
-function SaveIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
-      <polyline points="17 21 17 13 7 13 7 21" />
-      <polyline points="7 3 7 8 15 8" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
-// ─── Guidance Icon ───────────────────────────────────────────────────────────
-
-function GuidanceIcon({ mode, active }: { mode: GuidanceMode; active: boolean }) {
-  const color = active ? C.cyan : C.textDarker;
-  if (mode === "voice") {
-    return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-        <line x1="12" y1="19" x2="12" y2="23" />
-        <line x1="8" y1="23" x2="16" y2="23" />
-      </svg>
-    );
-  }
-  if (mode === "both") {
-    return (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-        <line x1="12" y1="19" x2="12" y2="23" />
-        <line x1="8" y1="23" x2="16" y2="23" />
-        <line x1="17" y1="10" x2="21" y2="10" />
-        <line x1="21" y1="6" x2="17" y2="6" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="17" y1="10" x2="3" y2="10" />
-      <line x1="21" y1="6" x2="3" y2="6" />
-      <line x1="21" y1="14" x2="3" y2="14" />
-      <line x1="17" y1="18" x2="3" y2="18" />
-    </svg>
-  );
-}
-
-// ─── Icon Button ─────────────────────────────────────────────────────────────
-
-function IconBtn({
-  title,
-  onClick,
-  hoverColor,
-  children,
-}: {
-  title: string;
-  onClick: () => void;
-  hoverColor?: string;
-  children: React.ReactNode;
-}) {
-  const [hov, setHov] = useState(false);
-  return (
-    <button
-      type="button"
-      title={title}
-      onClick={onClick}
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
-      className="flex h-6 w-6 items-center justify-center rounded transition-all"
-      style={{
-        color: hov && hoverColor ? hoverColor : C.textDim,
-        background: hov && hoverColor ? `${hoverColor}15` : "transparent",
-        boxShadow: hov && hoverColor ? `0 0 6px ${hoverColor}30` : "none",
-      }}
-    >
-      {children}
+      {value === "high" && (
+        <span className="text-xs text-red-500">More alerts enabled</span>
+      )}
     </button>
   );
 }
@@ -1458,387 +1173,158 @@ function ZoneEditor({
   onUpdate: (zone: NamedZone) => void;
   onDelete?: () => void;
 }) {
-  const [editing, setEditing] = useState(false);
-  const [nameVal, setNameVal] = useState(zone.name);
+  const [isEditing, setIsEditing] = useState(false);
+  const [name, setName] = useState(zone.name);
 
-  const commit = () => {
-    const trimmedName = nameVal.trim() || zone.name;
-    const nameChanged = trimmedName !== zone.name;
-    if (nameChanged) {
-      const { color } = getSemanticColor(trimmedName);
-      onUpdate({ ...zone, name: trimmedName, color });
-    } else {
-      onUpdate(zone);
+  const handleNameBlur = () => {
+    setIsEditing(false);
+    if (name.trim() !== zone.name) {
+      onUpdate({ ...zone, name: name.trim() || zone.name });
     }
-    setEditing(false);
   };
 
   return (
-    <div
-      className="flex items-center gap-2 rounded p-2 transition-all"
-      style={{
-        border: `1px solid ${zone.color}30`,
-        background: `${zone.color}06`,
-        boxShadow: `0 0 8px ${zone.color}10`,
-      }}
-    >
-      {/* Color swatch */}
-      <div
-        className="h-5 w-5 shrink-0 rounded-full"
-        style={{
-          background: zone.color,
-          boxShadow: `0 0 8px ${zone.color}`,
-        }}
-      />
-
-      {/* Name */}
-      {editing ? (
-        <input
-          autoFocus
-          value={nameVal}
-          onChange={(e) => setNameVal(e.target.value)}
-          onBlur={commit}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") commit();
-            if (e.key === "Escape") { setNameVal(zone.name); setEditing(false); }
-          }}
-          onClick={(e) => e.stopPropagation()}
-          className="min-w-0 flex-1 bg-transparent text-xs font-bold outline-none"
-          style={{ color: C.text, borderBottom: `1px solid ${zone.color}` }}
-        />
-      ) : (
-        <span
-          className="min-w-0 flex-1 truncate text-xs font-bold"
-          style={{ color: zone.color }}
-          onDoubleClick={() => setEditing(true)}
-        >
-          {zone.name}
-        </span>
-      )}
-
-      {/* Palette */}
-      <div className="hidden flex-wrap gap-1 sm:flex">
-        {ZONE_PALETTE.slice(0, 8).map((color) => {
-          const isSelected = zone.color === color;
-          return (
-            <button
-              key={color}
-              type="button"
-              title={color}
-              onClick={() => onUpdate({ ...zone, color })}
-              className="rounded-full transition-all hover:scale-125"
-              style={
-                isSelected
-                  ? {
-                      width: 16,
-                      height: 16,
-                      border: `1.5px solid white`,
-                      boxShadow: `0 0 6px ${color}`,
-                      background: color,
-                    }
-                  : {
-                      width: 12,
-                      height: 12,
-                      border: `1px solid ${color}60`,
-                      background: color,
-                    }
-              }
-            />
-          );
-        })}
-      </div>
-
-      {/* Color picker */}
+    <div className="flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 px-4 py-3">
       <input
         type="color"
         value={zone.color}
         onChange={(e) => onUpdate({ ...zone, color: e.target.value })}
-        className="h-6 w-6 cursor-pointer rounded-full border"
-        style={{ borderColor: `${C.border}80`, background: "transparent" }}
-        title="Custom color"
+        className="h-8 w-8 shrink-0 cursor-pointer rounded-lg border-2 border-white shadow-sm"
+        style={{ padding: 0 }}
       />
-
-      {/* Delete */}
+      {isEditing ? (
+        <input
+          autoFocus
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          onBlur={handleNameBlur}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleNameBlur();
+            if (e.key === "Escape") {
+              setName(zone.name);
+              setIsEditing(false);
+            }
+          }}
+          className="min-w-0 flex-1 rounded-lg border border-blue-300 bg-white px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-blue-100"
+        />
+      ) : (
+        <span 
+          className="min-w-0 flex-1 cursor-text text-sm font-medium text-gray-700"
+          onClick={() => setIsEditing(true)}
+        >
+          {zone.name}
+        </span>
+      )}
+      <div 
+        className="h-6 w-6 shrink-0 rounded-lg border-2"
+        style={{ backgroundColor: zone.color, borderColor: "transparent" }}
+      />
       {onDelete && (
         <button
           type="button"
-          title="Delete zone"
           onClick={onDelete}
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded transition-all"
-          style={{ color: C.textDim }}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-red-100 hover:text-red-600"
         >
-          <TrashIcon />
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
       )}
     </div>
   );
 }
 
-// ─── Cyberpunk Preview ───────────────────────────────────────────────────────
+// ─── Target Icon Preview ───────────────────────────────────────────────────────
 
-function CyberpunkPreview({
+function TargetIconPreview({ styleName, color }: { styleName: string; color: string }) {
+  if (styleName === "reticle") {
+    return (
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="15" stroke={color} strokeWidth="2"/>
+        <circle cx="20" cy="20" r="8" stroke={color} strokeWidth="1.5"/>
+        <circle cx="20" cy="20" r="3" fill={color}/>
+        <line x1="20" y1="2" x2="20" y2="8" stroke={color} strokeWidth="1.5"/>
+        <line x1="20" y1="32" x2="20" y2="38" stroke={color} strokeWidth="1.5"/>
+        <line x1="2" y1="20" x2="8" y2="20" stroke={color} strokeWidth="1.5"/>
+        <line x1="32" y1="20" x2="38" y2="20" stroke={color} strokeWidth="1.5"/>
+      </svg>
+    );
+  }
+  if (styleName === "crosshair") {
+    return (
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <line x1="20" y1="4" x2="20" y2="14" stroke={color} strokeWidth="2"/>
+        <line x1="20" y1="26" x2="20" y2="36" stroke={color} strokeWidth="2"/>
+        <line x1="4" y1="20" x2="14" y2="20" stroke={color} strokeWidth="2"/>
+        <line x1="26" y1="20" x2="36" y2="20" stroke={color} strokeWidth="2"/>
+        <circle cx="20" cy="20" r="4" fill={color}/>
+      </svg>
+    );
+  }
+  return (
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <circle cx="20" cy="20" r="6" fill={color}/>
+      <circle cx="20" cy="20" r="12" stroke={color} strokeWidth="2" strokeDasharray="4 2"/>
+      <circle cx="20" cy="20" r="16" stroke={color} strokeWidth="1" strokeOpacity="0.5"/>
+    </svg>
+  );
+}
+
+// ─── Medical Preview ───────────────────────────────────────────────────────────
+
+function MedicalPreview({
   config,
   hint,
-  onHintChange,
 }: {
   config: PhaseConfig;
   hint: string;
-  onHintChange: (h: string) => void;
 }) {
-  const zones = config.overlayColors;
-  const targetZone = zones[0];
-  const firstHintZone = zones.find((z) => z.id === hint) ?? targetZone ?? { title: "Zone", body: "Hover over a zone.", color: C.cyan };
-
-  const hintData = {
-    target: { title: targetZone?.name ?? "Target", body: "Use a bright neon color. Marks the structure the surgeon should align around.", color: targetZone?.color ?? C.lime },
-    guidance: { title: "Guidance Output", body: "Voice is best for live surgery. Text works for demos and review.", color: C.cyan },
-    ...Object.fromEntries(zones.map((z) => [z.id, { title: z.name, body: `Zone: ${z.name}. Assign a color that maximizes visibility.`, color: z.color }])),
-  }[hint] ?? { title: firstHintZone.name, body: `Zone: ${firstHintZone.name}.`, color: firstHintZone.color };
-
   return (
-    <div className="space-y-3">
-      {/* HUD viewport */}
-      <div
-        className="relative overflow-hidden rounded-lg"
-        style={{
-          background: `radial-gradient(ellipse_at_48%_40%,rgba(60,30,80,0.6),rgba(20,5,40,0.85)_42%,rgba(2,8,23,1)_76%)`,
-          border: `1px solid ${C.border}`,
-          boxShadow: `0 0 20px ${C.cyan}08, inset 0 0 20px rgba(0,0,0,0.4)`,
-        }}
-      >
-        {/* Corner markers */}
-        {[["top-left", 0, 0], ["top-right", 1, 0], ["bottom-left", 0, 1], ["bottom-right", 1, 1]].map(([pos, x, y]) => (
-          <div
-            key={pos as string}
-            className="absolute h-3 w-3"
-            style={{
-              top: y === 0 ? 4 : undefined,
-              bottom: y === 1 ? 4 : undefined,
-              left: x === 0 ? 4 : undefined,
-              right: x === 1 ? 4 : undefined,
-              borderTop: y === 0 ? `2px solid ${C.cyan}` : "none",
-              borderBottom: y === 1 ? `2px solid ${C.cyan}` : "none",
-              borderLeft: x === 0 ? `2px solid ${C.cyan}` : "none",
-              borderRight: x === 1 ? `2px solid ${C.cyan}` : "none",
-              boxShadow: `0 0 4px ${C.cyan}60`,
-            }}
-          />
-        ))}
-
-        {/* Scanline */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.04]"
-          style={{ backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,229,255,0.4) 3px, rgba(0,229,255,0.4) 4px)" }}
-        />
-
-        <div className="relative min-h-52" style={{ aspectRatio: "16/9" }}>
-          {/* Dynamic zones */}
-          {zones.slice(0, 3).map((zone, idx) => {
-            const positions = [
-              "left-[46%] top-[36%] h-[28%] w-[20%] rounded-[48%]",
-              "left-[28%] top-[53%] h-[23%] w-[28%] rounded-[45%]",
-              "left-[63%] top-[59%] h-[22%] w-[23%] rounded-[42%]",
-            ];
-            return (
-              <PreviewZone
-                key={zone.id}
-                label={zone.name.toUpperCase()}
-                color={zone.color}
-                className={positions[idx] ?? "left-[50%] top-[50%] h-[20%] w-[20%] rounded-full"}
-                onHover={() => onHintChange(zone.id)}
+    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="mb-4 text-sm font-medium text-gray-700">Preview</div>
+      
+      {/* Zone Colors Preview */}
+      <div className="mb-4">
+        <p className="mb-2 text-xs text-gray-500">Zone Colors</p>
+        <div className="flex gap-2">
+          {config.overlayColors.map((zone) => (
+            <div key={zone.id} className="flex items-center gap-2">
+              <div 
+                className="h-4 w-4 rounded"
+                style={{ backgroundColor: zone.color }}
               />
-            );
-          })}
-
-          {/* Target icon */}
-          <div className="absolute left-[55%] top-[47%] -translate-x-1/2 -translate-y-1/2" onMouseEnter={() => onHintChange(zones[0]?.id ?? "")}>
-            <TargetIconPreview styleName={config.targetIconStyle} color={targetZone?.color ?? C.lime} large />
-          </div>
-
-          {/* Halo */}
-          {config.targetAssistOptions.includes("confidence-halo") && (
-            <div
-              className="absolute left-[55%] top-[47%] h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{ border: `2px solid ${targetZone?.color ?? C.lime}`, boxShadow: `0 0 24px ${targetZone?.color ?? C.lime}50` }}
-            />
-          )}
-          {config.targetAssistOptions.includes("approach-vector") && (
-            <div
-              className="absolute left-[16%] top-[26%] h-0.5 w-[35%] origin-right rotate-[18deg] rounded-full"
-              style={{ background: targetZone?.color ?? C.lime, boxShadow: `0 0 12px ${targetZone?.color ?? C.lime}` }}
-            />
-          )}
-          {config.targetAssistOptions.includes("distance-cue") && (
-            <div
-              className="absolute right-[12%] top-[33%] rounded px-2 py-1 text-[10px] font-bold"
-              style={{ border: `1px solid ${C.border}`, color: C.text, background: `${C.bg}cc` }}
-            >
-              8.2 mm
-            </div>
-          )}
-          {config.targetAssistOptions.includes("label-anchor") && (
-            <div
-              className="absolute left-[61%] top-[26%] rounded px-2 py-1 text-[10px] font-bold"
-              style={{ border: `1px solid ${targetZone?.color ?? C.lime}60`, color: targetZone?.color ?? C.lime, background: `${C.bg}dd`, boxShadow: `0 0 6px ${targetZone?.color ?? C.lime}30` }}
-            >
-              {targetZone?.name.toUpperCase() ?? "TARGET"}
-            </div>
-          )}
-
-          {/* Guidance transcript */}
-          {(config.guidanceMode === "text" || config.guidanceMode === "both") && (
-            <div
-              className="absolute bottom-3 left-3 max-w-[250px] rounded px-3 py-2 text-xs leading-relaxed"
-              style={{
-                border: `1px solid ${C.cyan}30`,
-                color: C.cyan,
-                background: `${C.bg}cc`,
-                boxShadow: `0 0 8px ${C.cyan}20`,
-              }}
-              onMouseEnter={() => onHintChange("guidance")}
-            >
-              Critical anatomy visible. Maintain overlay vigilance.
-            </div>
-          )}
-
-          {/* Status */}
-          <div
-            className="absolute right-3 top-3 rounded px-2 py-1 text-[9px] font-black uppercase tracking-widest"
-            style={{
-              border: `1px solid ${C.border}`,
-              color: config.showOverlay ? C.lime : C.textDarker,
-              background: `${C.bg}cc`,
-              boxShadow: config.showOverlay ? `0 0 6px ${C.lime}40` : "none",
-            }}
-          >
-            {config.showOverlay ? "● overlay on" : "○ overlay off"}
-          </div>
-
-          {/* Reticle crosshair at center */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 opacity-30">
-            <div className="absolute left-1/2 top-0 h-1/2 w-px -translate-x-1/2" style={{ background: "white" }} />
-            <div className="absolute left-0 top-1/2 h-px w-1/2 -translate-y-1/2" style={{ background: "white" }} />
-          </div>
-        </div>
-      </div>
-
-      {/* Tooltip */}
-      <div
-        className="rounded-lg p-4"
-        style={{
-          background: `${C.bg3}`,
-          border: `1px solid ${C.border}40`,
-          boxShadow: `0 0 12px ${hintData.color}10`,
-        }}
-      >
-        <div className="mb-2 flex items-center gap-2">
-          <CornerBrackets size={12} color={hintData.color} thickness={1} />
-          <span
-            className="text-[10px] font-black uppercase tracking-widest"
-            style={{ color: hintData.color, textShadow: `0 0 8px ${hintData.color}60` }}
-          >
-            {hintData.title}
-          </span>
-        </div>
-        <p className="text-xs leading-relaxed" style={{ color: C.textDim }}>{hintData.body}</p>
-
-        {/* Stats */}
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          {[
-            { label: "GUIDANCE", value: config.guidanceMode, color: C.cyan },
-            { label: "ICON", value: config.targetIconStyle, color: C.lime },
-            { label: "RISK", value: config.riskSensitivity, color: config.riskSensitivity === "high" ? C.magenta : C.textDim },
-          ].map(({ label, value, color }) => (
-            <div
-              key={label}
-              className="flex flex-col items-center rounded px-2 py-2"
-              style={{ border: `1px solid ${C.border}40`, background: `${C.bg}60` }}
-            >
-              <span className="text-[9px] font-bold uppercase tracking-widest" style={{ color: C.textDarker }}>{label}</span>
-              <span className="mt-0.5 text-[10px] font-black uppercase" style={{ color }}>{value}</span>
+              <span className="text-xs text-gray-600">{zone.name}</span>
             </div>
           ))}
         </div>
       </div>
+
+      {/* Guidance Mode Preview */}
+      <div className="mb-4">
+        <p className="mb-2 text-xs text-gray-500">Guidance Mode</p>
+        <span className="inline-flex items-center rounded-full bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+          {config.guidanceMode === "both" ? "Voice + Text" : config.guidanceMode === "voice" ? "Voice Only" : "Text Only"}
+        </span>
+      </div>
+
+      {/* Target Icon Preview */}
+      <div className="mb-4">
+        <p className="mb-2 text-xs text-gray-500">Target Icon</p>
+        <TargetIconPreview styleName={config.targetIconStyle} color={config.overlayColors[0]?.color ?? M.safe} />
+      </div>
+
+      {/* Risk Sensitivity */}
+      <div>
+        <p className="mb-2 text-xs text-gray-500">Risk Sensitivity</p>
+        <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${
+          config.riskSensitivity === "high" 
+            ? "bg-red-50 text-red-700" 
+            : "bg-gray-100 text-gray-700"
+        }`}>
+          {config.riskSensitivity === "high" ? "High" : "Standard"}
+        </span>
+      </div>
     </div>
-  );
-}
-
-// ─── Preview Zone ─────────────────────────────────────────────────────────────
-
-function PreviewZone({
-  label,
-  color,
-  className,
-  onHover,
-}: {
-  label: string;
-  color: string;
-  className: string;
-  onHover: () => void;
-}) {
-  return (
-    <div
-      className={`absolute ${className}`}
-      style={{
-        border: `2px solid ${color}`,
-        background: `${color}18`,
-        boxShadow: `0 0 20px ${color}40, inset 0 0 12px ${color}15`,
-      }}
-      onMouseEnter={onHover}
-    >
-      <span
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider"
-        style={{ color, background: `${C.bg}ee`, boxShadow: `0 0 8px ${color}40` }}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
-
-// ─── Target Icon Preview ──────────────────────────────────────────────────────
-
-function TargetIconPreview({
-  styleName,
-  color,
-  large = false,
-}: {
-  styleName: TargetIconStyle;
-  color: string;
-  large?: boolean;
-}) {
-  const size = large ? 80 : 38;
-  const center = size / 2;
-  const radius = large ? 20 : 10;
-
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block">
-      {styleName === "pulse" ? (
-        <>
-          <circle cx={center} cy={center} r={radius + 10} fill={`${color}18`} stroke={color} strokeWidth="2" opacity="0.6" />
-          <circle cx={center} cy={center} r={radius * 0.45} fill={`${color}60`} stroke={color} strokeWidth="2" />
-        </>
-      ) : styleName === "crosshair" ? (
-        <>
-          <circle cx={center} cy={center} r={radius} fill="none" stroke={color} strokeWidth="2" strokeDasharray="4 5" />
-          <line x1={center - radius - 12} y1={center} x2={center - 5} y2={center} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center + 5} y1={center} x2={center + radius + 12} y2={center} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center} y1={center - radius - 12} x2={center} y2={center - 5} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center} y1={center + 5} x2={center} y2={center + radius + 12} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx={center} cy={center} r="3.5" fill={`${color}80`} />
-        </>
-      ) : (
-        <>
-          <circle cx={center} cy={center} r={radius + 4} fill={`${color}24`} stroke={color} strokeWidth="2" />
-          <circle cx={center} cy={center} r={radius * 0.56} fill="none" stroke={`${color}80`} strokeWidth="1.5" />
-          <line x1={center - radius - 10} y1={center} x2={center - radius * 0.45} y2={center} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center + radius * 0.45} y1={center} x2={center + radius + 10} y2={center} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center} y1={center - radius - 10} x2={center} y2={center - radius * 0.45} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <line x1={center} y1={center + radius * 0.45} x2={center} y2={center + radius + 10} stroke={color} strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx={center} cy={center} r="3.8" fill={`${color}80`} stroke={color} strokeWidth="1.8" />
-        </>
-      )}
-    </svg>
   );
 }

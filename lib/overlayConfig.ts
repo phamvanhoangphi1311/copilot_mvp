@@ -2,11 +2,13 @@
  * overlayConfig.ts
  *
  * Central configuration for all canvas overlay rendering:
- *   – Boundary (polygon) overlay
- *   – Segmentation (RLE mask) overlay
+ *   - Boundary (polygon) overlay
+ *   - Segmentation (RLE mask) overlay
  *
- * Edit the values here to change how overlays look without touching
- * render logic in rleDecoder.ts.
+ * Medical-Grade Color System:
+ *   - High visibility under all lighting conditions
+ *   - Clear semantic meaning (safe/caution/danger)
+ *   - Accessible contrast ratios
  */
 
 // ── Boundary line ─────────────────────────────────────────────────────────────
@@ -36,15 +38,15 @@ export const boundaryLine = {
   /** Length of each gap in pixels (only used when style === "dashed"). */
   gapLength: 8,
 
-  /** Stroke opacity (0–1). Applied on top of the per-label colour. */
-  opacity: 0.96,
+  /** Stroke opacity (0-1). Applied on top of the per-label colour. */
+  opacity: 0.95,
 };
 
 // ── Boundary fill ─────────────────────────────────────────────────────────────
 
 export const boundaryFill = {
-  /** Semi-transparent fill opacity for the polygon interior (0–1). */
-  opacity: 0.08,
+  /** Semi-transparent fill opacity for the polygon interior (0-1). */
+  opacity: 0.12,
 };
 
 // ── Label badge (shared by boundary and segmentation overlays) ────────────────
@@ -69,10 +71,10 @@ export const overlayLabel = {
   paddingY: 5,
 
   /** Corner radius of the badge rectangle (px). */
-  borderRadius: 4,
+  borderRadius: 6,
 
-  /** Opacity of the dark badge background. */
-  backgroundOpacity: 0.75,
+  /** Opacity of the badge background. */
+  backgroundOpacity: 0.85,
 
   /** Width of the coloured border drawn around the badge (px). */
   borderWidth: 1.5,
@@ -113,7 +115,7 @@ export const IGNORED_LABELS = new Set<string>([
 // ── Segmentation mask ─────────────────────────────────────────────────────────
 
 export const segmentationMask = {
-  /** Fill opacity applied to all RLE mask pixels (0–1). */
+  /** Fill opacity applied to all RLE mask pixels (0-1). */
   opacity: 0.25,
 };
 
@@ -141,7 +143,7 @@ export const annotationLine = {
   /** Length of each gap in pixels (only used when style === "dashed"). */
   gapLength: 7,
 
-  /** Stroke opacity (0–1). */
+  /** Stroke opacity (0-1). */
   opacity: 1,
 
   /** Whether to draw a label badge at the line midpoint. */
@@ -151,8 +153,8 @@ export const annotationLine = {
   area: {
     /** Number of concentric band passes (0 = disabled). */
     bands: 4,
-    /** Outer edge color (CSS hex). */
-    outerColor: "#facc15",
+    /** Outer edge color (CSS hex) - Clinical amber for caution zone. */
+    outerColor: "#f59e0b",
     /** Total band thickness in pixels (outer edge width). */
     width: 420,
     /** Peak opacity of the innermost band. */
@@ -160,31 +162,52 @@ export const annotationLine = {
   },
 };
 
-// ── Label colour maps (moved from rleDecoder.ts) ─────────────────────────────
+// ── Label colour maps (Medical-Grade Clinical Colors) ─────────────────────────
 
-/** Curated per-label colours (CSS hex) used by overlays. */
+/**
+ * Medical-Grade Clinical Color Palette
+ * 
+ * Design principles:
+ * - High contrast for visibility in surgical environment
+ * - Clear semantic meaning (green=safe, amber=caution, red=danger)
+ * - Distinguishable under various lighting conditions
+ * - WCAG AA compliant contrast ratios
+ */
 export const KNOWN_COLORS: Record<string, string> = {
-  "Phrenic nerve": "#3296FF",
-  Grasper: "#32DC64",
-  Pericardium: "#FF5050",
-  "Epicardial adipose tissue": "#F97316",
-  "Incision line": "#32DC50",
-  Centerline: "#32DC50",
-  "Anterior MV (A1)": "#0096C8",
-  "Anterior MV (A2)": "#00E6C8",
-  "MV anterior annulus": "#ADFF2F",
-  "MV posterior annulus": "#2DD4BF",
-  "Native Chordae": "#FFC300",
-  "Posterior MV (P1)": "#FF5A5A",
-  "Posterior MV (P2)": "#FF8246",
-  "Posterior MV (P3)": "#FF6EB4",
-  "Posterior Papillary Muscle MV": "#7D4BFF",
+  // High Risk / Danger zones (Red spectrum)
+  "Phrenic nerve": "#dc2626",           // Clear red - high risk
+  "Aortic root": "#ef4444",             // Bright red - danger
+  "Auricles": "#f87171",                // Light red - caution
+  
+  // Safe / Target zones (Green spectrum)
+  "Pericardium": "#22c55e",             // Clear green - safe
+  "Grasper": "#16a34a",                // Darker green - tool
+  "Needle holders": "#15803d",          // Dark green - instrument
+  "Anterior MV (A1)": "#059669",       // Teal green - target
+  "Anterior MV (A2)": "#047857",       // Darker teal - target
+  
+  // Mitral Valve regions
+  "MV anterior annulus": "#10b981",    // Emerald - boundary
+  "MV posterior annulus": "#059669",    // Teal - boundary
+  "Native Chordae": "#34d399",         // Light emerald - structure
+  "Posterior MV (P1)": "#06b6d4",      // Cyan - zone
+  "Posterior MV (P2)": "#0891b2",      // Darker cyan - zone
+  "Posterior MV (P3)": "#0e7490",      // Dark cyan - zone
+  "Posterior Papillary Muscle MV": "#0284c7",  // Blue - structure
+  
+  // Adipose / Caution zones (Amber spectrum)
+  "Epicardial adipose tissue": "#f59e0b",     // Amber - caution
+  "Epicardial fat on aortic": "#d97706",       // Dark amber - caution
+  
+  // Procedural lines
+  "Incision line": "#22c55e",         // Green - safe procedure
+  "Centerline": "#10b981",             // Teal - reference
 };
 
-/** Fallback palette (cycled for unknown labels). */
+/** Fallback palette for unknown labels (clinical blues and grays). */
 export const EXTRA_COLORS: string[] = [
-  "#B464FF",
-  "#FFA032",
-  "#64FFFF",
-  "#FF64C8",
+  "#3b82f6",   // Blue - unknown zone
+  "#6366f1",   // Indigo - secondary
+  "#8b5cf6",   // Violet - tertiary
+  "#a855f7",   // Purple - accent
 ];

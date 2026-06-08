@@ -20,6 +20,7 @@
 # production
 /build
 
+/build
 # local procedure data
 /Feature_1/
 /Feature_2/
@@ -45,3 +46,60 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /exports*
+/video_demo*
+
+# ── Large Media Files ──────────────────────────────────────────────────────────
+# Video files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v
+*.flv
+*.wmv
+
+# Image sequences / frames
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.webp
+
+# Proxy/working files
+*_proxy.*
+*_thumb.*
+*_preview.*
+
+# Raw footage
+raw/
+footage/
+ rushes/
+
+# Video project files
+*.prproj
+*.aep
+*.drp
+
+# Scripts that process video (don't need to be in repo)
+scripts/*.js
+scripts/*.ts
+
+# Video folders
+vid_1/
+vid_2/
+vid_3/
+video/
+videos/
+
+# Sample data folders (if they contain large files)
+/sample_data/
+/test_data/
+/demo_videos/
+
+# ── Large File Warning ─────────────────────────────────────────────────────────
+# If you have LFS set up, consider using:
+# git lfs track "*.mp4"
+# git lfs track "*.png"
